@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:mukherjee-ray-greatest-tree:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "0b77ee05b4f77c1bf0785833b0f1f1ea1cf10139",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0b77ee05b4f77c1bf0785833b0f1f1ea1cf10139/D5/S3/Combinatorics/Graph/ZeroForcing/GreatestTreeObstruction.lean"
+      },
+      "lineage": "collected:mukherjee-ray-greatest-tree:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mukherjee-ray-greatest-tree",
+      "scope": "in_scope",
+      "statement": "For integers $p\\ge5$ and $n\\ge p+1$, put $d=n-p$.\nA maximum exists in $\\mathcal T_{n,p}$ if and only if\n$d\\le\\lfloor p/3\\rfloor+2$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Connected zero forcing on trees: Mukherjee and Ray's sharp threshold and an extension of Wang's bound",
+      "toolchain": null,
+      "version": 1,
+      "work": "mukherjee-ray-greatest-tree"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:mukherjee-ray-greatest-tree:1:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "0b77ee05b4f77c1bf0785833b0f1f1ea1cf10139",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0b77ee05b4f77c1bf0785833b0f1f1ea1cf10139/D5/S3/Combinatorics/Graph/ZeroForcing/GreatestTreeObstruction.lean"
+      },
+      "lineage": "collected:mukherjee-ray-greatest-tree:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mukherjee-ray-greatest-tree",
+      "scope": "in_scope",
+      "statement": "For $p\\ge5$ and $n\\ge2p-1$, there is a distinct maximal polynomial\nfor each stem size $j=1,\\ldots,K$. In particular $m_{n,p}\\ge K$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Connected zero forcing on trees: Mukherjee and Ray's sharp threshold and an extension of Wang's bound",
+      "toolchain": null,
+      "version": 1,
+      "work": "mukherjee-ray-greatest-tree"
+    }
+  ]
+}

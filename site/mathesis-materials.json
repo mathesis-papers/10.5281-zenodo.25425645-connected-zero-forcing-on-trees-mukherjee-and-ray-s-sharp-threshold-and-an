@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25425645-connected-zero-forcing-on-trees-mukherjee-and-ray-s-sharp-threshold-and-an/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25425645-connected-zero-forcing-on-trees-mukherjee-and-ray-s-sharp-threshold-and-an/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25425645-connected-zero-forcing-on-trees-mukherjee-and-ray-s-sharp-threshold-and-an",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25425645-connected-zero-forcing-on-trees-mukherjee-and-ray-s-sharp-threshold-and-an/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "mukherjee-ray-greatest-tree"
+}

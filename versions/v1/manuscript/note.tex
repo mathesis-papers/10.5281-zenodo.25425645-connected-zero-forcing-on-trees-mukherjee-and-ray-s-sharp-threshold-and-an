@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Connected zero forcing on trees: Mukherjee and Ray's sharp threshold and an extension of Wang's bound},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Connected zero forcing on trees; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Connected zero forcing on trees: Mukherjee and Ray's sharp threshold and an extension of Wang's bound}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small and ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Mukherjee and Ray's sharp threshold conjecture
+(arXiv:2611.10985v4, Conjecture~6.2, p.~23) by comparing products over
+pendant paths, extending the solutions of their Conjecture~5.1
+(v1, p.~20) by Wang (29 November 2026, \cite[Theorem~3.4]{wang})
+and Mukherjee and Ray (8 December 2026, \cite[Theorem~5.17]{v3}).
+For $p\ge5$ and $n\ge p+1$, a tree whose connected zero forcing polynomial
+dominates those of all $n$-vertex trees with $p$ leaves coefficientwise
+exists exactly when $n\le p+2+\lfloor p/3\rfloor$.
+We give the maximum polynomial throughout this range.
+For $n\ge 2p-1$ we obtain at least $\lfloor(p+1)/3\rfloor$ incomparable
+maximal polynomials, extending Wang's bound to a linear range of orders.
+\end{abstract}
+
+\section{The threshold}
+Can a single tree maximize the number of connected zero forcing sets
+of every size at once? For a fixed number $p\ge5$ of leaves, the answer
+changes from yes to no at order $p+3+\lfloor p/3\rfloor$.
+
+All trees are finite and simple. Starting with a set $S$ colored, a colored
+vertex with exactly one uncolored neighbor can color that neighbor.
+If $S$ induces a connected subgraph and successive moves can color the
+whole tree, $S$ is a connected zero forcing set. Brimkov and Davila
+\cite[Theorem 13, p.~8]{bd} determine the minimum size for trees.
+Here $Z_C(T;i)$ counts such sets of size $i$, and
+$Z_C^T(x)=\sum_i Z_C(T;i)x^i$. Write $T\ge U$ if every coefficient of
+$Z_C^T-Z_C^U$ is nonnegative. A \emph{maximum} in $\mathcal T_{n,p}$,
+the family with $n$ vertices and $p$ leaves, dominates every member.
+Different trees can realize the same maximum polynomial, as at
+$(n,p)=(11,8)$ \cite[Example 5.22, p.~22]{v4}.
+
+\begin{theorem}\label{main}
+For integers $p\ge5$ and $n\ge p+1$, put $d=n-p$.
+A maximum exists in $\mathcal T_{n,p}$ if and only if
+$d\le\lfloor p/3\rfloor+2$.
+\end{theorem}
+
+Mukherjee and Ray conjectured eventual failure of uniqueness
+\cite[Conjecture 5.1]{v1}, restated it in \cite[Conjecture 6.1, p.~24]{v2},
+and later proved eventual nonexistence by comparing limiting coefficients
+\cite[Theorem 5.17]{v3}, \cite[Theorem 5.16, pp.~19--20]{v4}.
+Wang's earlier proof compares the coefficient at size $p$ and the total
+number of sets for $n\ge(p^3+p^2)/2+1$ \cite[Theorem 3.4, p.~4]{wang}.
+For $p=5$ the cutoff $9$ appears in Wang's correction of Observation~5.20
+\cite[p.~10]{wang} and in \cite[Proposition 5.17]{v4}.
+Theorem~\ref{main} proves both persistence
+of nonexistence and the proposed least threshold for $p\ge6$
+\cite[Conjectures 6.1 and 6.2, pp.~22--23]{v4}.
+We compare the two ends of the polynomial directly, then construct a
+maximum at every smaller admissible order.
+
+\section{Products over the stem}
+The stem is the smallest subtree containing all vertices of degree at
+least three. It has $c$ vertices. The $p$ paths from the stem to the
+leaves are the legs, with lengths measured in edges. At each stem
+vertex $v$ write $r_v$ for the number of attached legs.
+
+Every connected zero forcing set contains the stem. Indeed, if a branching
+vertex were absent, the set would lie in one component after its deletion.
+At least two other components would remain uncolored, each depending on
+that vertex for the first move into it. Connectivity now includes every
+path between branching vertices. Thus each leg contributes an initial
+segment, possibly empty, counting from the stem and excluding its vertex.
+At most one segment at each $v$ may be empty by the same obstruction.
+Conversely $v$ can start that missing leg and all colored segments
+can propagate to their ends. This gives the product rule of
+\cite[Theorem 3.5 and Corollary 3.6, p.~7]{v4}.
+
+Write $k$ for the number of positive $r_v$. A smallest set has size
+$c+p-k$, with $\prod_{r_v>0}r_v$ choices of omitted legs.
+In particular, as in \cite[Lemma 3.1]{wang},
+\[
+ Z_C(T;p)=
+ \begin{cases}\prod_v r_v & (k=c),\\0&(k<c).\end{cases}
+\]
+Every list of $k$ integers $r_v\ge2$ summing to $p$ with $k\le d$
+is realizable on a path of $k$ stem vertices. Attach the indicated legs
+and distribute $d-k$ extra vertices along them.
+
+By Mukherjee and Ray's balancing theorem \cite[Theorem 5.7, pp.~16--17]{v4},
+a tree is dominated by one with the same stem and leg counts in which
+leg lengths differ by at most one. We may therefore restrict both
+the search for a maximum and the test of its dominance to these uniform
+trees. For $d\le p$ the lengths are one or two. At a vertex with $u$
+short legs and $m$ long legs put $y=1+x$ and
+\[
+ F(u,m)=(x+u)y^m+m y^{m-1},\qquad L_b=F(b,0)=x+b.
+\]
+The second term is zero for $m=0$. Factoring $x$ out for each leaf,
+the choices with no omission, a short omission or a long omission
+give respectively $xy^m$, $uy^m$ and $m y^{m-1}$. Hence
+\begin{equation}\label{prod}
+ x^{-p}Z_C^T(x)=\prod_v F(u_v,m_v),\qquad
+ \sum_v(u_v+m_v)=p,\quad \sum_v(1+m_v)=d .
+\end{equation}
+This includes $F(0,0)=x$ for stem vertices without legs.
+
+\section{Why no maximum survives above the threshold}
+Suppose $q=\lfloor p/3\rfloor$ and $d\ge q+3$. Maximizing $Z_C(T;p)$
+requires $c=k$ and an optimal product of positive parts summing to $p$.
+Such products have the following parts, where exponents denote repetition:
+\[
+\begin{array}{c|c}
+p&\text{parts}\\\hline
+3q&3^q\\
+3q+1&3^{q-1},4\quad\text{or}\quad 3^{q-1},2,2\\
+3q+2&3^q,2
+\end{array}
+\]
+Indeed, merging a one, splitting $r\ge5$ into $3,r-3$, or replacing
+three twos by two threes increases the product. A four can be split into
+two twos without loss. The displayed lists are feasible since $d\ge q+3$.
+In particular a candidate has $k\ge2$.
+
+\paragraph{Long legs.}
+If $d\ge p+1$, compare a uniform candidate with the uniform spider
+having a single stem vertex. Write $t$ for the candidate's shortest
+leg length. Omitting $t+1$ vertices amounts to distributing them as
+terminal segments over the legs. Among the weak compositions into $p$
+parts, each leg of length $t$ excludes one composition by its length.
+For $t\ge2$ these are the only exclusions, since two wholly omitted legs
+would cost at least $2t>t+1$ \cite[Lemma 5.19]{v4}.
+For $t=1$ they still give an upper bound. The spider has $k-1$ more
+vertices on its legs in total, so uniformity gives it strictly fewer
+legs of length $t$ and none shorter. All its legs have length at least
+two. Thus it wins strictly at size $n-t-1$.
+
+\paragraph{Short legs.}
+Let $d\le p$ and put $H=p-d$. Then $\sum u_v=H+k$ for the candidate.
+If $H=0$ or $1$, the number of ways to omit two vertices equals
+$\binom{p+1}{2}-\sum_v(u_v+\binom{u_v}{2})$.
+The spider loses respectively one or three compositions.
+A candidate loses at least two or four, respectively, since for $H=1$
+some $u_v\ge2$.
+
+Now suppose $H\ge2$. Set $a_v=u_v-1$ and $z=1/y$. By \eqref{prod},
+dividing the product by $y^d$ gives $\prod_v(1+a_vz+m_vz^2)$.
+For fixed $p,d$ the first differing coefficient in ascending powers of
+$z$ has the same sign in the difference as the highest differing
+coefficient in $x$, since $y=x+1$. The formal logarithm preserves this
+first difference, as both constant terms are one. Its first three terms are
+\[
+ Hz+\left(d-k-\tfrac12\sum_v a_v^2\right)z^2+
+ \left(\tfrac13\sum_v a_v^3-\sum_v a_vm_v\right)z^3 .
+\]
+Since $a^2\ge3a-2$ for integers $a$, the quadratic coefficient is at
+most $d-3H/2$, with equality exactly when every $a_v$ is one or two.
+Then $H-k$ of them are two and the cubic coefficient is
+\[
+ 7H/3-d-k-M,\qquad M=\sum_{a_v=2}m_v.
+\]
+
+A competitor attains quadratic equality with
+$b=\lfloor H/2\rfloor+1$ stem vertices. Take $H-b$ values $a_v=2$,
+the remaining $2b-H$ values one, and put all $d-b$ long legs at one
+vertex of the latter kind. This is feasible since $H\le2q-1$ and
+$b\le q$. It has $M=0$. Thus a maximum must attain quadratic equality
+and satisfy $k+M\le b$.
+For $p=3q$ we have $H\le2q-3$, so $b<q$. For $p=3q+2$ we need
+$k=q+1>b$. Both contradict the product list.
+
+For $p=3q+1$, we have $H\le2q-2$. The only possibility is
+$H=2q-2$, $k=q$, $M=0$. There are precisely two vertices with $u_v=2$,
+and all three long legs are there. The product list forces the four-leg
+vertex to take two and a three-leg vertex to take one. Moving the latter
+long leg to the four-leg vertex in exchange for a short one increases
+a coefficient, since
+\[
+ F(1,3)L_3-F(2,2)F(2,1)=x-x^3 .
+\]
+Indeed, all remaining factors have positive constant term, so the
+coefficient at size $p+1$ increases. This excludes the last candidate.
+
+\section{Constructing a maximum}
+Assume $h=3d-p\le6$, equivalently $d\le\lfloor p/3\rfloor+2$.
+Put $P=L_2$, $R=L_3$, $Q=F(2,1)$ and $D=F(2,2)$.
+We claim that the maximum polynomial divided by $x^p$ is the following
+degree-$d$ product $B(p,d)$. For $h\le0$ take $d$ linear factors
+$L_b$ with indices as equal as possible and summing to $p$.
+For $1\le h\le6$, take the indicated product and multiply it by
+enough copies of $R$ to reach degree $d$:
+\[
+\begin{array}{c|cccccc}
+h&1&2&3&4&5&6\\\hline
+\text{product}&P&P^2&Q&QP&D&Q^2
+\end{array}
+\]
+The degree fits since $3d=p+h\ge5+h$. Every factor has at least two
+legs and the two sums in \eqref{prod} hold. Thus the path construction
+realizes $B(p,d)$.
+
+We prove dominance even over all formal lists of nonnegative pairs
+$(u,m)$ with the two sums in \eqref{prod}. Replacements below preserve
+both sums, decrease the total number of long legs, and increase or
+preserve every coefficient. Write $\preceq$ for coefficientwise comparison.
+
+\paragraph{Splitting a factor.}
+If $m\ge1$ and $u\ge3$, replace $F(u,m)$ by $P F(u-1,m-1)$.
+After division by $y^{m+1}$ the gain is
+$(u-3)y^{-2}+(m-1)y^{-3}$, which gives a nonnegative polynomial
+after multiplication back.
+
+\paragraph{Using a large linear factor.}
+Suppose now that all factors with $m>0$ have $u\le2$.
+If one of these occurs together with $L_b$, $b\ge4$, use
+\begin{equation}\label{replace}
+ F(u,m)L_b\preceq F(u+i,m-1)P L_{b-1-i}.
+\end{equation}
+Choose $i=1$ for $u=0$ and $m\le4$, or $u=1$ and $m\le2$.
+Otherwise take $i=0$, except that $(u,m,b)=(0,5,4)$ is treated separately.
+
+To check this, the gain is affine in $b$ with slope
+$P F(u+i,m-1)-F(u,m)$. For $m\ge2$ it is at least
+$y^{m-2}[y(x+u-1)+m-1]$, which has nonnegative coefficients.
+For $m=1$ the slope is $x+u-1+iP$, also nonnegative in the specified cases.
+At $b=4$, $i=0$ the gain is
+\[
+ y^m+(2u-5)y^{m-1}+2(m-1)y^{m-2}.
+\]
+For $0\le j\le m$ the coefficient of $x^{m-j}$ times
+$m/\binom mj$ is $m+(2u-5)j+2j(j-1)$.
+For $u=0,1,2$ this is at least $m-6,m-3,m-1$, respectively,
+by minimizing over integers. For $i=1$ at $b=4$ the gain is
+\[
+ y^{m-2}x\big((3-u)x+4-u-m\big),
+\]
+nonnegative in the listed cases (for $m=1$ cancel $y$).
+For $(u,m)=(0,5)$ start instead at $b=5$, where the gain for $i=0$ is
+$2x^5+3x^4+4x^3+14x^2+18x+7$.
+
+If the only available large linear factors have index four and
+$F(0,5)$ occurs, there are at least two such factors. Indeed, each
+factor contributes $3+2m-u$ to $h$, and $F(0,5)$ contributes $13$,
+whereas $L_4$ contributes $-1$ and all other contributions are nonnegative.
+Use $F(0,5)L_4^2\preceq F(1,3)P^3R$. The gain is
+$4x^6+25x^5+49x^4+47x^3+43x^2+40x+16$.
+
+\paragraph{The remaining products.}
+If all factors are linear, balancing their indices increases the product
+coefficientwise, since $L_{a-1}L_{b+1}-L_aL_b=a-b-1$ for $a\ge b+2$.
+For $h\le0$ this gives $B(p,d)$. For $h>0$ the balanced indices are at
+most three. In every remaining case, linear factors have index at most
+three and nonlinear factors have $u\le2$. Each factor other than $R$
+therefore contributes at least its degree $1+m$ to $h$. In particular
+$m\le2$ for nonlinear factors. If $d>6$, cancel $d-6$ copies of $R$
+from both products. This preserves $h$ and leaves $p'=18-h\ge12$.
+
+It remains to check $1\le d\le6$ and $\max(5,3d-6)\le p\le3d$.
+Enumerate multisets of the ten types
+\[
+ (0,0),(1,0),(2,0),(3,0),\quad (u,m)\quad(0\le u\le2,\ 1\le m\le2)
+\]
+satisfying \eqref{prod}. In every case the product is dominated by
+$B(p,d)$. For reproducibility the following recursion specifies the
+integer calculation. Start with $(p,d,1,1)$ for each pair of bounds,
+number the ten types in the displayed order, and keep $B=B(p,d)$ fixed.
+\begin{verbatim}
+test(s,t,j,A):
+    if t = 0:
+        if s = 0: assert every coefficient of B - A is nonnegative
+        return
+    for l from j to 10:
+        (u,m) = type[l]
+        if u+m <= s and 1+m <= t:
+            test(s-u-m,t-1-m,l,A*F(u,m))
+\end{verbatim}
+The nondecreasing indices generate each multiset once. This finishes
+the construction and the proof of Theorem~\ref{main}.
+
+\section{How many maximal polynomials?}
+Call a polynomial maximal if no distinct polynomial in the family
+dominates it. Write $m_{n,p}$ for their number. With
+$K=\lfloor(p+1)/3\rfloor$, Wang \cite[Theorem 3.5, p.~4]{wang} proved
+$m_{n,p}\ge K$ for $n\ge(p^3+p^2)/2+K$. We keep his partition argument
+and replace the total count by one coefficient near the leading term.
+
+\begin{theorem}\label{growth}
+For $p\ge5$ and $n\ge2p-1$, there is a distinct maximal polynomial
+for each stem size $j=1,\ldots,K$. In particular $m_{n,p}\ge K$.
+\end{theorem}
+\begin{proof}
+Let $A_j$ be the largest product of $j$ positive integers summing to $p$.
+Balancing the parts attains it. For $2\le j\le K$ we have
+$p\ge3(j-1)+2$. In an optimal list of $j-1$ parts, split any part
+$b\ge5$ into $2,b-2$. If none exists, there are at least two fours,
+which we replace by $3,3,2$. Either change increases the product,
+so $A_1<\cdots<A_K$.
+
+For each $j$ take a path stem with the balanced counts, all at least
+two, and use uniform leg lengths. Denote this tree by $S_j$.
+It has $Z_C(S_j;p)=A_j$, so no smaller stem can dominate it.
+We specify the placement of the legs so that no larger stem can
+dominate it either. By Theorem~5.7 of \cite{v4} we need only consider
+a uniform competitor with $s>j$ stem vertices.
+
+If $n-j\ge2p$, all legs of $S_j$ have length at least two.
+Let $t$ be the competitor's shortest length. As in Section~3, at
+size $n-t-1$ the competitor loses at least one composition for each
+leg of length $t$. The larger total leg length of $S_j$ gives strictly
+fewer such legs and none shorter. It has no further exclusions,
+since two entire legs cost at least $2\max(2,t)>t+1$.
+
+Otherwise $S_j$ has $u=2p-n+j$ legs of length one and the others
+of length two. Since $1\le u\le j+1$, place at most one short leg
+at each vertex, except for one pair when $u=j+1$. At size $n-2$
+we lose $u+\max(0,u-j)$ compositions. The competitor has
+$u'=u+s-j$ short legs and loses at least $u'+\max(0,u'-s)$,
+strictly more. Indeed, each short leg excludes a double omission on
+that leg, and each pair at a common vertex excludes one further choice.
+
+In the finite set of polynomials choose a maximal one dominating
+each $Z_C^{S_j}$ separately. Every realization of that polynomial
+must have stem size $j$, so these choices are distinct.
+\end{proof}
+
+This gives growth in the sense of divergence in Conjecture~6.5
+\cite[p.~23]{v4}. The exact counts and their proposed stabilization
+in residue classes (Problem~6.3 and Conjecture~6.4) remain outside
+this argument.
+
+\newpage
+\section*{Verification and scope}
+The \href{https://github.com/the-omega-institute/trureturing/blob/0b77ee05b4f77c1bf0785833b0f1f1ea1cf10139/D5/S3/Combinatorics/Graph/ZeroForcing/GreatestTreeObstruction.lean}{Lean declaration
+\texttt{GreatestTreeObstruction.result}} proves that for $p\ge5$ and
+$n\ge p\binom p2+1$ every tree in $\mathcal T_{n,p}$ loses some
+coefficient to another member. The sharp threshold and the maximum
+polynomials above follow from the written argument and the finite
+product comparison in \texttt{check.py}. Theorem~\ref{growth} has
+a direct counting proof.
+
+\begin{thebibliography}{9}
+\bibitem{bd} B. Brimkov and R. Davila,
+\emph{Characterizations of the Connected Forcing Number of a Graph},
+\href{https://arxiv.org/abs/1604.00740v1}{arXiv:1604.00740v1} (2016).
+\bibitem{v1} S. Mukherjee and P. Ray,
+\emph{On the connected zero forcing polynomial of finite trees},
+\href{https://arxiv.org/abs/2611.10985v1}{arXiv:2611.10985v1} (7 November 2026).
+\bibitem{v2} S. Mukherjee and P. Ray, same title,
+\href{https://arxiv.org/abs/2611.10985v2}{arXiv:2611.10985v2} (25 November 2026).
+\bibitem{wang} Z. Wang,
+\emph{Resolution of Open Problems on Connected Zero Forcing Polynomials
+of Trees and Unicyclic Graphs}, \texttt{paper/main.pdf}, v1.0.0,
+\href{https://doi.org/10.5281/zenodo.24645996}{doi:10.5281/zenodo.24645996}
+(29 November 2026).
+\bibitem{v3} S. Mukherjee and P. Ray,
+\emph{On the connected zero forcing polynomial of finite trees},
+\href{https://arxiv.org/abs/2611.10985v3}{arXiv:2611.10985v3} (8 December 2026).
+\bibitem{v4} S. Mukherjee and P. Ray, same title,
+\href{https://arxiv.org/abs/2611.10985v4}{arXiv:2611.10985v4} (17 December 2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
